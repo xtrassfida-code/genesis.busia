@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Real Soft Solutions — your one-stop shop for books, stationery, art supplies and office essentials. Quality products, fast delivery.">
+<meta name="theme-color" content="#080b14">
+<title>Real Soft Solutions | Books, Stationery &amp; Office Supplies</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root{
+  --bg:#080b14;
+  --bg-soft:#0d1322;
+  --surface:#111a2c;
+  --surface-2:#16203a;
+  --border:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.16);
+  --text:#eef1f8;
+  --muted:#98a2b8;
+  --accent:#7c5cff;
+  --accent-2:#22d3ee;
+  --grad:linear-gradient(135deg,#7c5cff 0%,#4f8cff 100%);
+  --radius:16px;
+  --radius-lg:24px;
+  --shadow:0 24px 50px -28px rgba(0,0,0,.9);
+  --max:1200px;
+  --header-h:72px;
+}
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+body.no-scroll{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul{list-style:none}
+h1,h2,h3,h4{line-height:1.15;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem)}
+h3{font-size:1.05rem}
+section[id]{scroll-margin-top:90px}
+
+/* Ambient background glow */
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(700px 520px at 10% -8%, rgba(124,92,255,.20), transparent 62%),
+    radial-gradient(620px 480px at 96% 4%, rgba(34,211,238,.12), transparent 62%),
+    radial-gradient(900px 600px at 50% 110%, rgba(79,140,255,.08), transparent 65%);
+}
+
+/* ============================================================
+   3. LAYOUT HELPERS
+   ============================================================ */
+.container{width:min(var(--max),100% - 2.5rem);margin-inline:auto}
+.section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.section-head{max-width:660px;margin:0 auto clamp(2rem,4.5vw,3.25rem);text-align:center}
+.section-head p{color:var(--muted);margin-top:.9rem;font-size:1.02rem}
+.eyebrow{
+  display:inline-block;font-size:.75rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-2);margin-bottom:.85rem;
+}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ============================================================
+   4. BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:.85rem 1.6rem;border-radius:999px;
+  font-weight:600;font-size:.94rem;white-space:nowrap;
+  border:1px solid transparent;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+}
+.btn-primary{
+  background:var(--grad);color:#fff;
+  box-shadow:0 12px 30px -14px rgba(124,92,255,.95);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px -14px rgba(124,92,255,1)}
+.btn-ghost{
+  background:rgba(255,255,255,.04);color:var(--text);border-color:var(--border-strong);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+.btn-block{width:100%}
+.btn-sm{padding:.62rem 1.15rem;font-size:.87rem}
+
+/* ============================================================
+   5. HEADER / NAV
+   ============================================================ */
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:.85rem 0;border-bottom:1px solid transparent;
+  transition:background .3s ease, padding .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+}
+.header.scrolled{
+  background:rgba(8,11,20,.85);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  border-bottom-color:var(--border);
+  padding:.55rem 0;
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1.25rem}
+
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1rem;letter-spacing:-.02em;flex-shrink:0}
+.logo-mark{
+  width:40px;height:40px;border-radius:12px;flex-shrink:0;
+  background:var(--grad);display:grid;place-items:center;font-size:1.15rem;
+  box-shadow:0 10px 22px -10px rgba(124,92,255,1);
+}
+.logo-text{line-height:1.1}
+.logo-text small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.nav ul{display:flex;align-items:center;gap:.25rem}
+.nav a{
+  display:block;padding:.55rem .9rem;border-radius:999px;
+  font-size:.92rem;font-weight:500;color:var(--muted);transition:.22s;
+}
+.nav a:hover,.nav a.active{color:var(--text);background:rgba(255,255,255,.07)}
+
+.nav-actions{display:flex;align-items:center;gap:.65rem}
+
+.icon-btn{
+  position:relative;width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;font-size:1.1rem;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  transition:.22s;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);border-color:var(--border-strong)}
+.cart-count{
+  position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;
+  border-radius:999px;background:var(--grad);color:#fff;
+  font-size:.7rem;font-weight:700;display:grid;place-items:center;
+  border:2px solid var(--bg);transition:transform .2s ease;
+}
+.cart-count.bump{transform:scale(1.35)}
+
+.hamburger{
+  display:none;width:42px;height:42px;border-radius:12px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  place-items:center;gap:5px;flex-direction:column;justify-content:center;
+}
+.hamburger span{
+  display:block;width:18px;height:2px;border-radius:2px;background:var(--text);
+  transition:transform .3s ease, opacity .3s ease;
+}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.nav-overlay{
+  position:fixed;inset:0;background:rgba(4,6,12,.65);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;transition:.3s;z-index:90;
+}
+.nav-overlay.show{opacity:1;visibility:visible}
+
+/* ============================================================
+   6. HERO
+   ============================================================ */
+.hero{padding-top:clamp(7rem,14vw,10rem);padding-bottom:clamp(3rem,7vw,5rem)}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(2rem,5vw,4rem);align-items:center;
+}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.9rem)}
+.hero .lead{
+  color:var(--muted);margin-top:1.25rem;max-width:540px;
+  font-size:clamp(1rem,1.5vw,1.12rem);
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.42rem .95rem;margin-bottom:1.3rem;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  font-size:.8rem;color:var(--muted);
+}
+.badge .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--accent-2);
+  box-shadow:0 0 10px var(--accent-2);animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.1rem}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:clamp(1.2rem,4vw,2.6rem);
+  margin-top:2.75rem;padding-top:1.9rem;border-top:1px solid var(--border);
+}
+.hero-stats .stat strong{display:block;font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+.hero-stats .stat span{font-size:.83rem;color:var(--muted)}
+
+/* Hero visual */
+.hero-visual{position:relative;display:grid;place-items:center;min-height:440px}
+.glow{
+  position:absolute;width:min(360px,80%);aspect-ratio:1;border-radius:50%;
+  background:var(--grad);filter:blur(95px);opacity:.34;
+}
+.hero-card{
+  position:relative;width:min(330px,100%);
+  background:linear-gradient(180deg,#16203a,#0e1526);
+  border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:1.25rem;box-shadow:var(--shadow);
+  animation:floaty 7s ease-in-out infinite;
+}
+.hero-card-cover{
+  height:180px;border-radius:18px;display:grid;place-items:center;
+  font-size:4rem;margin-bottom:1.15rem;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(34,211,238,.35), transparent 60%),
+    linear-gradient(135deg,#7c5cff,#4f8cff);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.28);
+}
+.hero-card h3{font-size:1.1rem;margin-bottom:.35rem}
+.hero-card p{font-size:.86rem;color:var(--muted)}
+.hero-card-price{margin-top:.9rem;font-weight:800;font-size:1.2rem}
+.hero-card-price s{color:var(--muted);font-weight:500;font-size:.85rem;margin-left:.45rem}
+.pill{
+  display:inline-block;padding:.25rem .7rem;border-radius:999px;margin-bottom:.7rem;
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(34,211,238,.14);color:#7ee7f7;border:1px solid rgba(34,211,238,.3);
+}
+.float-card{
+  position:absolute;display:flex;align-items:center;gap:.5rem;
+  padding:.6rem .95rem;border-radius:999px;font-size:.8rem;font-weight:600;
+  background:rgba(17,26,44,.85);border:1px solid var(--border-strong);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 14px 30px -18px rgba(0,0,0,1);white-space:nowrap;
+}
+.float-1{top:8%;left:-2%;animation:floaty 6s ease-in-out infinite}
+.float-2{bottom:16%;right:-3%;animation:floaty 6.5s ease-in-out infinite .4s}
+.float-3{bottom:2%;left:6%;animation:floaty 7.5s ease-in-out infinite .8s}
+@keyframes floaty{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-14px)}
+}
+
+/* ============================================================
+   7. TRUST STRIP
+   ============================================================ */
+.trust{padding:1.6rem 0;border-block:1px solid var(--border);background:rgba(255,255,255,.015)}
+.trust-inner{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:clamp(1.2rem,4vw,3rem);text-align:center;
+}
+.trust-inner span{
+  font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(152,162,184,.65);transition:.25s;
+}
+.trust-inner span:hover{color:var(--text)}
+
+/* ============================================================
+   8. CATEGORIES
+   ============================================================ */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.25rem}
+.cat-card{
+  position:relative;overflow:hidden;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.7rem 1.5rem;
+  transition:transform .3s ease, border-color .3s ease, background .3s ease;
+}
+.cat-card::after{
+  content:"";position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;
+  border-radius:50%;background:var(--grad);opacity:0;filter:blur(50px);transition:opacity .35s;
+}
+.cat-card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.5);background:var(--surface-2)}
+.cat-card:hover::after{opacity:.28}
+.cat-icon{
+  position:relative;z-index:1;
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  font-size:1.45rem;margin-bottom:1.1rem;
+  background:rgba(124,92,255,.14);border:1px solid rgba(124,92,255,.26);
+}
+.cat-card h3{position:relative;z-index:1;margin-bottom:.4rem}
+.cat-card p{position:relative;z-index:1;font-size:.88rem;color:var(--muted)}
+.cat-card .count{
+  position:relative;z-index:1;display:inline-block;margin-top:1rem;
+  font-size:.78rem;font-weight:700;color:var(--accent-2);
+}
+
+/* ============================================================
+   9. PRODUCTS
+   ============================================================ */
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-bottom:2.5rem}
+.filter-btn{
+  padding:.55rem 1.2rem;border-radius:999px;
+  border:1px solid var(--border);background:rgba(255,255,255,.03);
+  color:var(--muted);font-size:.87rem;font-weight:500;transition:.25s;
+}
+.filter-btn:hover{color:var(--text);border-color:var(--border-strong)}
+.filter-btn.active{
+  background:var(--grad);color:#fff;border-color:transparent;
+  box-shadow:0 10px 26px -14px rgba(124,92,255,1);
+}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:1.5rem}
+.product-card{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);
+  transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.product-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(124,92,255,.45);
+  box-shadow:0 28px 46px -30px rgba(124,92,255,.95);
+}
+.product-media{
+  position:relative;aspect-ratio:4/3;display:grid;place-items:center;font-size:3.4rem;
+  background:
+    radial-gradient(circle at 50% 125%, rgba(124,92,255,.35), transparent 65%),
+    #0f1526;
+  border-bottom:1px solid var(--border);
+}
+.product-tag{
+  position:absolute;top:.75rem;left:.75rem;
+  padding:.28rem .65rem;border-radius:999px;
+  font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(34,211,238,.14);color:#7ee7f7;border:1px solid rgba(34,211,238,.3);
+}
+.product-body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;flex:1}
+.product-cat{
+  font-size:.68rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent-2);
+}
+.product-body h3{margin:.45rem 0 .5rem;font-size:1rem;font-weight:600}
+.rating{font-size:.8rem;color:var(--muted);margin-bottom:1.05rem;display:flex;align-items:center;gap:.35rem}
+.stars{color:#fbbf24;letter-spacing:.05em}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:auto}
+.price{font-weight:800;font-size:1.08rem}
+.price s{color:var(--muted);font-weight:500;font-size:.82rem;margin-left:.4rem}
+.add-btn{
+  padding:.5rem 1rem;border-radius:999px;font-size:.82rem;font-weight:600;
+  background:rgba(124,92,255,.16);color:#c3b6ff;border:1px solid rgba(124,92,255,.35);
+  transition:.25s;
+}
+.add-btn:hover{background:var(--grad);color:#fff;border-color:transparent;transform:translateY(-1px)}
+
+/* ============================================================
+   10. FEATURES
+   ============================================================ */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem}
+.feature-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.75rem 1.5rem;transition:.3s;
+}
+.feature-card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.45);background:var(--surface-2)}
+.feature-icon{
+  width:50px;height:50px;border-radius:14px;display:grid;place-items:center;
+  font-size:1.35rem;margin-bottom:1.1rem;
+  background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(34,211,238,.18));
+  border:1px solid rgba(124,92,255,.28);
+}
+.feature-card h3{margin-bottom:.5rem}
+.feature-card p{font-size:.9rem;color:var(--muted)}
+
+/* ============================================================
+   11. STATS BAND
+   ============================================================ */
+.stats-band{
+  border-radius:var(--radius-lg);padding:clamp(1.75rem,4vw,3rem) clamp(1.25rem,4vw,2.5rem);
+  background:linear-gradient(135deg,rgba(124,92,255,.16),rgba(34,211,238,.09));
+  border:1px solid rgba(124,92,255,.28);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:clamp(1.5rem,4vw,2rem);text-align:center;
+}
+.stats-band .num{
+  font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;letter-spacing:-.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stats-band .lbl{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+
+/* ============================================================
+   12. TESTIMONIALS
+   ============================================================ */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.testi-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.75rem;transition:.3s;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.testi-card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.45)}
+.testi-card .quote{font-size:.95rem;color:#cdd4e4;line-height:1.7}
+.testi-user{display:flex;align-items:center;gap:.85rem;margin-top:auto}
+.avatar{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  font-weight:700;font-size:.9rem;color:#fff;flex-shrink:0;
+  background:var(--grad);
+}
+.testi-user strong{display:block;font-size:.92rem}
+.testi-user span{font-size:.78rem;color:var(--muted)}
+
+/* ============================================================
+   13. NEWSLETTER / CTA
+   ============================================================ */
+.cta-box{
+  border-radius:var(--radius-lg);padding:clamp(2rem,5vw,3.5rem);
+  text-align:center;
+  background:
+    radial-gradient(600px 300px at 50% 0%, rgba(124,92,255,.28), transparent 70%),
+    var(--surface);
+  border:1px solid rgba(124,92,255,.28);
+}
+.cta-box p{color:var(--muted);max-width:520px;margin:1rem auto 0}
+.newsletter{
+  display:flex;gap:.6rem;max-width:500px;margin:2rem auto 0;
+  background:rgba(8,11,20,.7);border:1px solid var(--border);
+  border-radius:999px;padding:.4rem .4rem .4rem 1.25rem;
+  transition:border-color .25s;
+}
+.newsletter:focus-within{border-color:rgba(124,92,255,.7)}
+.newsletter input{
+  flex:1;min-width:0;background:none;border:none;outline:none;
+  color:var(--text);font-size:.92rem;font-family:inherit;
+}
+.newsletter input::placeholder{color:rgba(152,162,184,.7)}
+.form-msg{font-size:.85rem;margin-top:.9rem;min-height:1.2rem;color:var(--accent-2)}
+
+/* ============================================================
+   14. FOOTER
+   ============================================================ */
+.footer{border-top:1px solid var(--border);padding:clamp(3rem,6vw,4.5rem) 0 1.5rem;background:rgba(255,255,255,.012)}
+.footer-grid{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:clamp(1.75rem,4vw,3rem);
+}
+.footer-brand p{font-size:.9rem;color:var(--muted);margin-top:1rem;max-width:300px}
+.socials{display:flex;gap:.6rem;margin-top:1.35rem}
+.socials a{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  font-size:.95rem;transition:.25s;
+}
+.socials a:hover{background:var(--grad);border-color:transparent;transform:translateY(-3px)}
+.footer h4{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin-bottom:1.1rem}
+.footer-links li{margin-bottom:.65rem}
+.footer-links a{font-size:.9rem;color:var(--muted);transition:.22s}
+.footer-links a:hover{color:var(--accent-2);padding-left:4px}
+.footer-bottom{
+  margin-top:clamp(2.25rem,5vw,3.5rem);padding-top:1.5rem;
+  border-top:1px solid var(--border);
+  display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;
+  font-size:.84rem;color:var(--muted);
+}
+.footer-bottom .legal{display:flex;gap:1.25rem;flex-wrap:wrap}
+.footer-bottom .legal a:hover{color:var(--text)}
+
+/* ============================================================
+   15. CART DRAWER
+   ============================================================ */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(4,6,12,.7);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  opacity:0;visibility:hidden;transition:.3s;z-index:110;
+}
+.cart-overlay.show{opacity:1;visibility:visible}
+.cart-drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:120;
+  width:min(400px,100%);display:flex;flex-direction:column;
+  background:var(--bg-soft);border-left:1px solid var(--border);
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  box-shadow:-30px 0 60px -30px rgba(0,0,0,1);
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.35rem 1.5rem;border-bottom:1px solid var(--border);
+}
+.cart-head h3{font-size:1.05rem}
+.close-btn{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);transition:.22s;
+}
+.close-btn:hover{background:rgba(255,255,255,.12)}
+.cart-items{flex:1;overflow-y:auto;padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:1rem}
+.cart-empty{
+  margin:auto;text-align:center;color:var(--muted);font-size:.92rem;
+}
+.cart-empty .emoji{font-size:2.5rem;display:block;margin-bottom:.75rem}
+.cart-item{display:flex;gap:.9rem;align-items:center}
+.cart-item .thumb{
+  width:52px;height:52px;border-radius:12px;display:grid;place-items:center;
+  font-size:1.5rem;background:#0f1526;border:1px solid var(--border);flex-shrink:0;
+}
+.cart-item .info{flex:1;min-width:0}
+.cart-item .info strong{display:block;font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item .info span{font-size:.8rem;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:.45rem;margin-top:.35rem}
+.qty button{
+  width:24px;height:24px;border-radius:6px;display:grid;place-items:center;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);font-size:.8rem;transition:.2s;
+}
+.qty button:hover{background:rgba(255,255,255,.14)}
+.qty span{font-size:.82rem;min-width:18px;text-align:center}
+.remove-btn{font-size:.75rem;color:#f87171;background:none;padding:.15rem 0;transition:.2s}
+.remove-btn:hover{color:#fca5a5;text-decoration:underline}
+.cart-foot{padding:1.35rem 1.5rem;border-top:1px solid var(--border)}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;font-size:1rem;margin-bottom:.4rem}
+.cart-total-row strong{font-size:1.3rem;font-weight:800}
+.cart-note{font-size:.78rem;color:var(--muted);margin-bottom:1.1rem}
+
+/* ============================================================
+   16. TOAST & BACK-TO-TOP
+   ============================================================ */
+.toast{
+  position:fixed;left:50%;bottom:28px;z-index:200;
+  transform:translate(-50%,140%);
+  display:flex;align-items:center;gap:.6rem;
+  padding:.8rem 1.3rem;border-radius:999px;
+  background:var(--surface-2);border:1px solid rgba(124,92,255,.45);
+  font-size:.88rem;font-weight:500;
+  box-shadow:0 20px 45px -20px rgba(0,0,0,1);
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+}
+.toast.show{transform:translate(-50%,0)}
+
+.to-top{
+  position:fixed;right:22px;bottom:22px;z-index:80;
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--grad);color:#fff;font-size:1.1rem;
+  box-shadow:0 14px 32px -14px rgba(124,92,255,1);
+  opacity:0;visibility:hidden;transform:translateY(14px);
+  transition:.3s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{transform:translateY(-3px)}
+
+/* ============================================================
+   17. SCROLL REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ============================================================
+   18. RESPONSIVE
+   ============================================================ */
+@media (max-width:1024px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1 / -1}
+}
+
+@media (max-width:900px){
+  .hamburger{display:flex}
+  .nav{
+    position:fixed;top:0;right:0;bottom:0;z-index:95;
+    width:min(320px,82%);
+    background:var(--bg-soft);border-left:1px solid var(--border);
+    padding:6.5rem 1.75rem 2rem;
+    transform:translateX(100%);
+    transition:transform .35s cubic-bezier(.4,0,.2,1);
+    overflow-y:auto;
+  }
+  .nav.open{transform:translateX(0)}
+  .nav ul{flex-direction:column;align-items:stretch;gap:.35rem}
+  .nav a{padding:.85rem 1rem;font-size:1rem;border-radius:12px}
+  .nav .nav-cta-mobile{display:block;margin-top:1.25rem}
+  .nav-cta-mobile .btn{width:100%}
+  .nav-actions .btn-primary{display:none}
+
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero .lead{margin-inline:auto}
+  .hero-cta{justify-content:center}
+  .hero-stats{justify-content:center;text-align:center}
+  .hero-visual{min-height:400px;margin-top:1rem}
+}
+
+@media (max-width:640px){
+  .container{width:min(var(--max),100% - 2rem)}
+  .product-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem}
+  .product-media{font-size:2.6rem}
+  .product-body{padding:.9rem 1rem 1.1rem}
+  .product-body h3{font-size:.92rem}
+  .add-btn{padding:.45rem .8rem;font-size:.78rem}
+  .price{font-size:.98rem}
+  .float-1{left:-4%;top:2%}
+  .float-2{right:-4%}
+  .float-3{display:none}
+  .hero-visual{min-height:360px}
+  .hero-card-cover{height:140px;font-size:3rem}
+  .newsletter{flex-direction:column;border-radius:20px;padding:1rem}
+  .newsletter input{padding:.5rem .25rem;text-align:center}
+  .newsletter .btn{width:100%}
+  .footer-grid{grid-template-columns:1fr;gap:2rem}
+  .footer-bottom{justify-content:center;text-align:center}
+  .trust-inner{gap:1rem 1.75rem}
+  .trust-inner span{font-size:.75rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============================ HEADER ============================ -->
+<header class="header" id="header">
+  <div class="container nav-wrap">
+    <a href="#home" class="logo" aria-label="Real Soft Solutions home">
+      <span class="logo-mark" aria-hidden="true">📚</span>
+      <span class="logo-text">
+        Real Soft Solutions
+        <small>Books &amp; Stationery</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta-mobile">
+        <a href="#shop" class="btn btn-primary">Shop Now</a>
+      </div>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="cartBtn" aria-label="Open shopping cart">
+        🛒<span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="#shop" class="btn btn-primary btn-sm">Shop Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-overlay" id="navOverlay"></div>
+
+<main>
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge"><span class="dot"></span> Trusted by 500+ schools &amp; offices</span>
+        <h1>Everything your <span class="grad-text">bookshop</span> &amp; office needs.</h1>
+        <p class="lead">
+          From bestselling books and premium notebooks to art supplies and office
+          essentials — Real Soft Solutions delivers quality stationery straight to
+          your door, at prices that make sense.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#shop" class="btn btn-primary">Browse Products →</a>
+          <a href="#categories" class="btn btn-ghost">Explore Categories</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat"><strong>12K+</strong><span>Products in stock</span></div>
+          <div class="stat"><strong>25K+</strong><span>Happy customers</span></div>
+          <div class="stat"><strong>4.9★</strong><span>Average rating</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="glow"></div>
+
+        <div class="hero-card">
+          <div class="hero-card-cover">📚</div>
+          <span class="pill">Bestseller</span>
+          <h3>Complete Study Bundle</h3>
+          <p>Notebooks, pens, highlighters &amp; a hardcover journal.</p>
+          <div class="hero-card-price">$49.99 <s>$79.99</s></div>
+        </div>
+
+        <div class="float-card float-1">🚚 Free Delivery</div>
+        <div class="float-card float-2">⭐ 4.9 / 5 Rating</div>
+        <div class="float-card float-3">✅ 10,000+ Orders</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TRUST STRIP ============================ -->
+  <div class="trust">
+    <div class="container trust-inner">
+      <span>Oxford Press</span>
+      <span>Faber-Castell</span>
+      <span>Moleskine</span>
+      <span>Staedtler</span>
+      <span>Penguin Books</span>
+      <span>Casio</span>
+    </div>
+  </div>
+
+  <!-- ============================ CATEGORIES ============================ -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Shop by category</span>
+        <h2>Find exactly what you need</h2>
+        <p>Six curated categories covering everything from academic reading to
+           everyday office supplies.</p>
+      </div>
+
+      <div class="cat-grid">
+        <a href="#shop" class="cat-card reveal">
+          <div class="cat-icon">📖</div>
+          <h3>Books</h3>
+          <p>Fiction, academic titles, reference guides and children's stories.</p>
+          <span class="count">2,400+ titles →</span>
+        </a>
+        <a href="#shop" class="cat-card reveal">
+          <div class="cat-icon">📓</div>
+          <h3>Notebooks</h3>
+          <p>Hardcover journals, spiral pads, planners and refillable notebooks.</p>
+          <span class="count">860+ items →</span>
+        </a>
+        <a href="#shop" class="cat-card reveal">
+          <div class="cat-icon">🖊️</div>
+          <h3>Pens &amp; Pencils</h3>
+          <p>Fountain pens, gel pens, mechanical pencils and full refill sets.</p>
+          <span class="count">1,200+ items →</span>
+        </a>
+        <a href="#shop" class="cat-card reveal">
+          <div class="cat-icon">🎨</div>
+          <h3>Art Supplies</h3>
+          <p>Watercolour kits, sketchbooks, brushes and professional markers.</p>
+          <span class="count">740+ items →</span>
+        </a>
+        <a href="#shop" class="cat-card reveal">
+          <div class="cat-icon">🗂️</div>
+          <h3>Office Essentials</h3>
+          <p>Organizers, files, staplers, desk lamps and productivity tools.</p>
+          <span class="count">1,500+ items →</span>
+        </a>
+        <a href="#shop" class="cat-card reveal">
+          <div class="cat-icon">🎒</div>
+          <h3>School Kits</h3>
+          <p>Ready-made bundles for every grade — everything in one box.</p>
+          <span class="count">320+ bundles →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PRODUCTS ============================ -->
+  <section class="section" id="shop">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Featured products</span>
+        <h2>Hand-picked favourites</h2>
+        <p>Best sellers our customers keep coming back for. Free shipping on
+           orders over UGX50000.</p>
+      </div>
+
+      <div class="filters" id="filters" role="tablist" aria-label="Product filters">
+        <button class="filter-btn active" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="books">Books</button>
+        <button class="filter-btn" data-filter="stationery">Stationery</button>
+        <button class="filter-btn" data-filter="art">Art Supplies</button>
+        <button class="filter-btn" data-filter="office">Office</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============================ WHY US ============================ -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why Real Soft Solutions</span>
+        <h2>More than just a stationery shop</h2>
+        <p>We combine quality products with service that actually respects your time.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">🚚</div>
+          <h3>Fast, Free Delivery</h3>
+          <p>Free shipping on all orders above UGX50000, with same-day dispatch before 3 PM.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">✅</div>
+          <h3>Quality Guaranteed</h3>
+          <p>Every item is sourced from verified brands and inspected before it ships.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">💰</div>
+          <h3>Bulk &amp; School Pricing</h3>
+          <p>Special institutional rates for schools, offices and resellers — no minimum order.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔄</div>
+          <h3>Easy 14-Day Returns</h3>
+          <p>Changed your mind? Return any unused item within 14 days for a full refund.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ STATS ============================ -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="stats-band reveal">
+        <div>
+          <div class="num" data-count="25" data-suffix="K+">0</div>
+          <div class="lbl">Happy Customers</div>
+        </div>
+        <div>
+          <div class="num" data-count="12" data-suffix="K+">0</div>
+          <div class="lbl">Products in Stock</div>
+        </div>
+        <div>
+          <div class="num" data-count="500" data-suffix="+">0</div>
+          <div class="lbl">Partner Schools</div>
+        </div>
+        <div>
+          <div class="num" data-count="99" data-suffix="%">0</div>
+          <div class="lbl">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TESTIMONIALS ============================ -->
+  <section class="section" id="reviews" style="padding-top:0">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Customer stories</span>
+        <h2>Loved by students, teachers &amp; offices</h2>
+      </div>
+
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Ordered 300 notebooks for our school term and everything
+            arrived within two days — perfectly packed and exactly as described.
+            Real Soft Solutions is now our default supplier."</p>
+          <div class="testi-user">
+            <div class="avatar">AK</div>
+            <div><strong>Anita Kaur</strong><span>School Administrator</span></div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"The watercolour kit is genuinely professional grade and
+            cheaper than anywhere else I looked. The ordering process took me
+            literally one minute."</p>
+          <div class="testi-user">
+            <div class="avatar">DM</div>
+            <div><strong>Daniel Mensah</strong><span>Freelance Illustrator</span></div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"We restock our entire office through their bulk pricing.
+            Great quality, reliable delivery, and their support team responds fast."</p>
+          <div class="testi-user">
+            <div class="avatar">SR</div>
+            <div><strong>Sofia Reyes</strong><span>Operations Manager</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ NEWSLETTER / CONTACT ============================ -->
+  <section class="section" id="contact" style="padding-top:0">
+    <div class="container">
+      <div class="cta-box reveal">
+        <span class="eyebrow">Stay in the loop</span>
+        <h2>Get 10% off your first order</h2>
+        <p>Join our newsletter for new arrivals, seasonal bundles and exclusive
+           discounts for schools and offices.</p>
+
+        <form class="newsletter" id="newsletterForm" novalidate>
+          <input type="email" id="emailInput" placeholder="Enter your email address"
+                 aria-label="Email address" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark" aria-hidden="true">📚</span>
+          <span class="logo-text">Real Soft Solutions<small>Books &amp; Stationery</small></span>
+        </a>
+        <p>Your one-stop shop for books, stationery, art supplies and office
+           essentials — serving schools, businesses and creators since 2015.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Shop</h4>
+        <ul class="footer-links">
+          <li><a href="#shop">Books</a></li>
+          <li><a href="#shop">Notebooks</a></li>
+          <li><a href="#shop">Pens &amp; Pencils</a></li>
+          <li><a href="#shop">Art Supplies</a></li>
+          <li><a href="#shop">Office Essentials</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="#why">About Us</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">0783001691</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Bulk Orders</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2025</span> Real Soft Solutions. All rights reserved.</span>
+      <div class="legal">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ CART DRAWER ============================ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button class="close-btn" id="closeCart" aria-label="Close cart">✕</button>
+  </div>
+
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="cart-foot">
+    <div class="cart-total-row">
+      <span>Subtotal</span>
+      <strong id="cartTotal">UGX0.00</strong>
+    </div>
+    <p class="cart-note">Shipping &amp; taxes calculated at checkout.</p>
+    <button class="btn btn-primary btn-block" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+
+<!-- ============================ TOAST & TO-TOP ============================ -->
+<div class="toast" id="toast">✅ <span id="toastText">Added to cart</span></div>
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+/* ============================================================
+   1. PRODUCT DATA
+   ============================================================ */
+const CATEGORY_LABELS = {
+  books: 'Books',
+  stationery: 'Stationery',
+  art: 'Art Supplies',
+  office: 'Office'
+};
+
+const products = [
+  { id: 1, name: 'The Art of Clean Code',      cat: 'books',      price: 24.99, old: 34.99, rating: 4.9, reviews: 218, emoji: '📘', tag: 'Bestseller' },
+  { id: 2, name: 'Premium Hardcover Notebook', cat: 'stationery', price: 12.50, old: null,  rating: 4.8, reviews: 143, emoji: '📓', tag: null },
+  { id: 3, name: 'Fountain Pen Set (12 pcs)',  cat: 'stationery', price: 18.00, old: 26.00, rating: 4.7, reviews: 96,  emoji: '🖊️', tag: 'Sale' },
+  { id: 4, name: 'Professional Watercolour Kit',cat:'art',        price: 32.00, old: null,  rating: 4.9, reviews: 174, emoji: '🎨', tag: 'Top Rated' },
+  { id: 5, name: 'Desk Organizer Pro',         cat: 'office',     price: 27.50, old: 35.00, rating: 4.6, reviews: 88,  emoji: '🗂️', tag: null },
+  { id: 6, name: "Children's Story Collection",cat: 'books',      price: 39.99, old: 54.99, rating: 5.0, reviews: 312, emoji: '📚', tag: 'Bundle' },
+  { id: 7, name: 'Mechanical Pencil Pack',     cat: 'stationery', price: 9.99,  old: null,  rating: 4.5, reviews: 65,  emoji: '✏️', tag: null },
+  { id: 8, name: 'A4 Hardbound Sketchbook',    cat: 'art',        price: 14.75, old: null,  rating: 4.8, reviews: 127, emoji: '📒', tag: null },
+  { id: 9, name: 'Ergonomic Study Lamp',       cat: 'office',     price: 45.00, old: 59.00, rating: 4.7, reviews: 203, emoji: '💡', tag: 'New' }
+];
+
+/* ============================================================
+   2. DOM REFERENCES
+   ============================================================ */
+const header       = document.getElementById('header');
+const hamburger    = document.getElementById('hamburger');
+const nav          = document.getElementById('nav');
+const navOverlay   = document.getElementById('navOverlay');
+const navLinks     = nav.querySelectorAll('a');
+const productGrid  = document.getElementById('productGrid');
+const filtersBox   = document.getElementById('filters');
+const cartBtn      = document.getElementById('cartBtn');
+const cartDrawer   = document.getElementById('cartDrawer');
+const cartOverlay  = document.getElementById('cartOverlay');
+const closeCartBtn = document.getElementById('closeCart');
+const cartItemsBox = document.getElementById('cartItems');
+const cartTotalEl  = document.getElementById('cartTotal');
+const cartCountEl  = document.getElementById('cartCount');
+const toast        = document.getElementById('toast');
+const toastText    = document.getElementById('toastText');
+const toTop        = document.getElementById('toTop');
+const form         = document.getElementById('newsletterForm');
+const emailInput   = document.getElementById('emailInput');
+const formMsg      = document.getElementById('formMsg');
+
+/* ============================================================
+   3. RENDER PRODUCTS
+   ============================================================ */
+function renderProducts(filter = 'all') {
+  const list = filter === 'all'
+    ? products
+    : products.filter(p => p.cat === filter);
+
+  productGrid.innerHTML = list.map(p => `
+    <article class="product-card reveal" data-cat="${p.cat}">
+      <div class="product-media">
+        ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ''}
+        <span aria-hidden="true">${p.emoji}</span>
+      </div>
+      <div class="product-body">
+        <span class="product-cat">${CATEGORY_LABELS[p.cat]}</span>
+        <h3>${p.name}</h3>
+        <div class="rating">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span>${p.rating} (${p.reviews})</span>
+        </div>
+        <div class="price-row">
+          <div class="price">
+            $${p.price.toFixed(2)}
+            ${p.old ? `<s>$${p.old.toFixed(2)}</s>` : ''}
+          </div>
+          <button class="add-btn" data-id="${p.id}"
+                  aria-label="Add ${p.name} to cart">Add</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  observeReveals();
+}
+
+/* ============================================================
+   4. FILTERING
+   ============================================================ */
+filtersBox.addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+
+  filtersBox.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  renderProducts(btn.dataset.filter);
+});
+
+/* ============================================================
+   5. SHOPPING CART
+   ============================================================ */
+let cart = [];
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+
+  renderCart();
+  bumpCartCount();
+  showToast(`${product.name} added to cart`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  renderCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    removeFromCart(id);
+  } else {
+    renderCart();
+  }
+}
+
+function renderCart() {
+  const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+  const totalSum = cart.reduce((sum, i) => sum + i.qty * i.price, 0);
+
+  cartCountEl.textContent = totalQty;
+  cartTotalEl.textContent = '$' + totalSum.toFixed(2);
+
+  if (cart.length === 0) {
+    cartItemsBox.innerHTML = `
+      <div class="cart-empty">
+        <span class="emoji">🛒</span>
+        Your cart is empty.<br>Start adding some products!
+      </div>`;
+    return;
+  }
+
+  cartItemsBox.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="thumb" aria-hidden="true">${item.emoji}</div>
+      <div class="info">
+        <strong>${item.name}</strong>
+        <span>$${item.price.toFixed(2)} each</span>
+        <div class="qty">
+          <button data-action="dec" data-id="${item.id}" aria-label="Decrease quantity">−</button>
+          <span>${item.qty}</span>
+          <button data-action="inc" data-id="${item.id}" aria-label="Increase quantity">+</button>
+          <button class="remove-btn" data-action="remove" data-id="${item.id}">Remove</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+cartItemsBox.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const id = Number(btn.dataset.id);
+
+  if (btn.dataset.action === 'inc') changeQty(id, 1);
+  if (btn.dataset.action === 'dec') changeQty(id, -1);
+  if (btn.dataset.action === 'remove') removeFromCart(id);
+});
+
+productGrid.addEventListener('click', e => {
+  const btn = e.target.closest('.add-btn');
+  if (btn) addToCart(Number(btn.dataset.id));
+});
+
+function bumpCartCount() {
+  cartCountEl.classList.add('bump');
+  setTimeout(() => cartCountEl.classList.remove('bump'), 220);
+}
+
+/* Cart drawer open / close */
+function openCart() {
+  cartDrawer.classList.add('open');
+  cartOverlay.classList.add('show');
+  cartDrawer.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('no-scroll');
+}
+function closeCart() {
+  cartDrawer.classList.remove('open');
+  cartOverlay.classList.remove('show');
+  cartDrawer.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('no-scroll');
+}
+
+cartBtn.addEventListener('click', openCart);
+closeCartBtn.addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', closeCart);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeCart(); closeMenu(); }
+});
+
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+  if (cart.length === 0) {
+    showToast('Your cart is empty 🛒');
+    return;
+  }
+  showToast('Checkout is a demo — thanks for trying! 🎉');
+});
+
+/* ============================================================
+   6. TOAST NOTIFICATION
+   ============================================================ */
+let toastTimer;
+function showToast(message) {
+  toastText.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+}
+
+/* ============================================================
+   7. MOBILE NAVIGATION
+   ============================================================ */
+function openMenu() {
+  nav.classList.add('open');
+  navOverlay.classList.add('show');
+  hamburger.classList.add('open');
+  hamburger.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('no-scroll');
+}
+function closeMenu() {
+  nav.classList.remove('open');
+  navOverlay.classList.remove('show');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('no-scroll');
+}
+
+hamburger.addEventListener('click', () => {
+  nav.classList.contains('open') ? closeMenu() : openMenu();
+});
+navOverlay.addEventListener('click', closeMenu);
+navLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+/* ============================================================
+   8. STICKY HEADER + ACTIVE LINK + BACK TO TOP
+   ============================================================ */
+const sections = document.querySelectorAll('section[id]');
+
+function onScroll() {
+  const y = window.scrollY;
+
+  header.classList.toggle('scrolled', y > 20);
+  toTop.classList.toggle('show', y > 500);
+
+  // Highlight active nav link
+  let current = '';
+  sections.forEach(sec => {
+    if (y >= sec.offsetTop - 140) current = sec.id;
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+toTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ============================================================
+   9. SCROLL REVEAL ANIMATIONS
+   ============================================================ */
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+function observeReveals() {
+  document.querySelectorAll('.reveal:not(.visible)').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 70 + 'ms';
+    revealObserver.observe(el);
+  });
+}
+
+/* ============================================================
+   10. ANIMATED COUNTERS
+   ============================================================ */
+const counterObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    animateCount(entry.target);
+    observer.unobserve(entry.target);
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+function animateCount(el) {
+  const target = Number(el.dataset.count);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1600;
+  const start = performance.now();
+
+  function tick(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+    el.textContent = Math.round(target * eased) + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ============================================================
+   11. NEWSLETTER FORM
+   ============================================================ */
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const email = emailInput.value.trim();
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+  if (!valid) {
+    formMsg.style.color = '#f87171';
+    formMsg.textContent = 'Please enter a valid email address.';
+    emailInput.focus();
+    return;
+  }
+
+  formMsg.style.color = 'var(--accent-2)';
+  formMsg.textContent = '🎉 Thanks! Check your inbox for your 10% discount code.';
+  emailInput.value = '';
+});
+
+/* ============================================================
+   12. INIT
+   ============================================================ */
+document.getElementById('year').textContent = new Date().getFullYear();
+renderProducts();
+renderCart();
+observeReveals();
+</script>
+
+</body>
+</html>
